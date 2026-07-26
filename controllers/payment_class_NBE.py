@@ -83,6 +83,7 @@ class Payment():
 
         else:
             response_dict = self.response_handler(response.content.decode())
+            _logger.info("Retrieve Order Response NBE NVP: %s", response_dict)
 
             return response_dict
         return False
