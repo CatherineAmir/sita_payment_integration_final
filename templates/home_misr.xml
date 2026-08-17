@@ -101,7 +101,7 @@
 
                     <!-- Step 3: Container where checkout.mount() renders the payment buttons -->
                     <div id="payment-buttons"></div>
-
+                    <div id="payment-form"></div>
                 </div>
             </div>
 
@@ -129,17 +129,10 @@
             client = await VAS.UnifiedCheckout(sessionJWT);
 
             // Step 4B: Create checkout — EMBEDDED mode (not sidebar)
-            checkout = await client.createCheckout({
-                containers: {
-                    payment: '#payment-buttons'  // ← embed here
-                },
-                accept: {
-                    unifiedPayments: false        // ← no sidebar
-                }
-            });
+            checkout = await client.createCheckout();
 
             // Step 4C: Mount into container div
-            const result = await checkout.mount('#payment-buttons');
+            const result = await checkout.mount({ paymentSelection: '#payment-buttons', paymentScreen: '#payment-form' });
             console.log('Unified Checkout mounted successfully:', result);
             // Step 4D: Submit to backend
             document.getElementById('transientToken').value = result;
