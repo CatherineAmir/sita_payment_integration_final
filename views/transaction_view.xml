@@ -217,12 +217,11 @@
             <field name="model">transaction</field>
             <field name="arch" type="xml">
                 <search string="Transaction Search">
+                     <field name="name"/>
                     <field name="company_id" string="Hotel Name"/>
-                    <field name="name"/>
                     <field name="reservation_id"/>
                     <field name="client_mobile"/>
                     <field name="client_name"/>
-
                     <group expand="1" string="Group By">
                         <filter name="created_on" date="created_on" string="Order Date"/>
                         <filter name="verified_on" date="verified_on" string="Order Verification Date"/>

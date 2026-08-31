@@ -1,0 +1,304 @@
+payment.retrieve_order() {
+  '3dsAcsEci': '02',
+  'amount': 115471.68,
+  'authentication': {
+    '3ds': {
+      'acsEci': '02',
+      'authenticationToken': 'kBNrSy4MEAsYF4GZzzF0OYGBN2zP',
+      'transactionId': 'e577cc0d-1bde-4697-8e8f-838b82e1874c'
+    }
+  },
+  'authenticationStatus': 'AUTHENTICATION_SUCCESSFUL',
+  'authenticationVersion': '3DS2',
+  'billing': {
+    'address': {
+      'city': 'London',
+      'country': 'GBR',
+      'postcodeZip': 'SW177EP',
+      'stateProvince': 'Greater London',
+      'street': '13 Price Close'
+    }
+  },
+  'chargeback': {
+    'amount': 0,
+    'currency': 'EGP'
+  },
+  'creationTime': '2026-08-29T22:22:34.143Z',
+  'currency': 'EGP',
+  'description': 'Hotel Reservation',
+  'device': {
+    'browser': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Safari/605.1.15',
+    'ipAddress': '90.192.27.45'
+  },
+  'id': '965751613',
+  'lastUpdatedTime': '2026-08-29T22:22:57.906Z',
+  'merchant': 'REDSEAA',
+  'merchantAmount': 115471.68,
+  'merchantCategoryCode': '7011',
+  'merchantCurrency': 'EGP',
+  'result': 'SUCCESS',
+  'sourceOfFunds': {
+    'provided': {
+      'card': {
+        'brand': 'MASTERCARD',
+        'expiry': {
+          'month': '3',
+          'year': '30'
+        },
+        'fundingMethod': 'DEBIT',
+        'issuerCountryCode': 'GBR',
+        'nameOnCard': 'Xin Myers',
+        'number': '535522xxxxxx3227',
+        'scheme': 'MASTERCARD',
+        'storedOnFile': 'NOT_STORED'
+      }
+    },
+    'type': 'CARD'
+  },
+  'status': 'CAPTURED',
+  'totalAuthorizedAmount': 115471.68,
+  'totalCapturedAmount': 115471.68,
+  'totalDisbursedAmount': 0.0,
+  'totalRefundedAmount': 0.0,
+  'transaction': [
+    {
+      'authentication': {
+        '3ds': {
+          'acsEci': '02',
+          'authenticationToken': 'kBNrSy4MEAsYF4GZzzF0OYGBN2zP',
+          'transactionId': 'e577cc0d-1bde-4697-8e8f-838b82e1874c'
+        },
+        '3ds2': {
+          '3dsServerTransactionId': 'eb56a53c-ffda-4ee9-8fc0-4e0731048254',
+          'acsReference': '3DS_LOA_ACS_MOBL_020200_01073',
+          'acsTransactionId': 'a4cf9ae9-dd6d-5309-94d3-020f068fe648',
+          'authenticationScheme': 'MASTERCARD',
+          'directoryServerId': 'A000000004',
+          'dsReference': '3DS_LOA_DIS_MAST_020301_00931',
+          'dsTransactionId': 'e577cc0d-1bde-4697-8e8f-838b82e1874c',
+          'methodSupported': 'NOT_SUPPORTED',
+          'protocolVersion': '2.2.0',
+          'requestorId': 'MAS00001_INT_MPGS_NAREDSEAA',
+          'requestorName': 'red sea hotels',
+          'transactionStatus': 'Y'
+        },
+        'acceptVersions': '3DS1,3DS2',
+        'amount': 115471.68,
+        'channel': 'PAYER_BROWSER',
+        'method': 'OUT_OF_BAND',
+        'payerInteraction': 'REQUIRED',
+        'purpose': 'PAYMENT_TRANSACTION',
+        'redirect': {
+          'domainName': 'verify.monzo.com'
+        },
+        'time': '2026-08-29T22:22:34.150Z',
+        'version': '3DS2'
+      },
+      'billing': {
+        'address': {
+          'city': 'London',
+          'country': 'GBR',
+          'postcodeZip': 'SW177EP',
+          'stateProvince': 'Greater London',
+          'street': '13 Price Close'
+        }
+      },
+      'device': {
+        'browser': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Safari/605.1.15',
+        'ipAddress': '90.192.27.45'
+      },
+      'merchant': 'REDSEAA',
+      'order': {
+        'amount': 115471.68,
+        'authenticationStatus': 'AUTHENTICATION_SUCCESSFUL',
+        'chargeback': {
+          'amount': 0,
+          'currency': 'EGP'
+        },
+        'creationTime': '2026-08-29T22:22:34.143Z',
+        'currency': 'EGP',
+        'description': 'Hotel Reservation',
+        'id': '965751613',
+        'lastUpdatedTime': '2026-08-29T22:22:57.906Z',
+        'merchantAmount': 115471.68,
+        'merchantCategoryCode': '7011',
+        'merchantCurrency': 'EGP',
+        'status': 'CAPTURED',
+        'totalAuthorizedAmount': 0,
+        'totalCapturedAmount': 0,
+        'totalDisbursedAmount': 0,
+        'totalRefundedAmount': 0,
+        'valueTransfer': {
+          'accountType': 'NOT_A_TRANSFER'
+        }
+      },
+      'response': {
+        'gatewayCode': 'APPROVED',
+        'gatewayRecommendation': 'PROCEED'
+      },
+      'result': 'SUCCESS',
+      'sourceOfFunds': {
+        'provided': {
+          'card': {
+            'brand': 'MASTERCARD',
+            'expiry': {
+              'month': '3',
+              'year': '30'
+            },
+            'fundingMethod': 'DEBIT',
+            'nameOnCard': 'Xin Myers',
+            'number': '535522xxxxxx3227',
+            'scheme': 'MASTERCARD'
+          }
+        },
+        'type': 'CARD'
+      },
+      'timeOfLastUpdate': '2026-08-29T22:22:54.604Z',
+      'timeOfRecord': '2026-08-29T22:22:33.440Z',
+      'transaction': {
+        'acquirer': {
+          'merchantId': '001341000834'
+        },
+        'amount': 115471.68,
+        'authenticationStatus': 'AUTHENTICATION_SUCCESSFUL',
+        'currency': 'EGP',
+        'id': 'trans-686',
+        'stan': '0',
+        'type': 'AUTHENTICATION'
+      },
+      'version': '100'
+    },
+    {
+      'authentication': {
+        '3ds': {
+          'acsEci': '02',
+          'authenticationToken': 'kBNrSy4MEAsYF4GZzzF0OYGBN2zP',
+          'transactionId': 'e577cc0d-1bde-4697-8e8f-838b82e1874c'
+        },
+        '3ds2': {
+          'acsReference': '3DS_LOA_ACS_MOBL_020200_01073',
+          'acsTransactionId': 'a4cf9ae9-dd6d-5309-94d3-020f068fe648',
+          'authenticationScheme': 'MASTERCARD',
+          'dsReference': '3DS_LOA_DIS_MAST_020301_00931',
+          'dsTransactionId': 'e577cc0d-1bde-4697-8e8f-838b82e1874c',
+          'protocolVersion': '2.2.0',
+          'transactionStatus': 'Y'
+        },
+        'amount': 115471.68,
+        'time': '2026-08-29T22:22:34.150Z',
+        'transactionId': 'trans-686',
+        'version': '3DS2'
+      },
+      'authorizationResponse': {
+        'avsCode': 'X',
+        'cardSecurityCodeError': 'M',
+        'commercialCardIndicator': '1',
+        'date': '0829',
+        'financialNetworkCode': 'MDH',
+        'financialNetworkDate': '2026-08-29',
+        'posData': '1025100006600',
+        'posEntryMode': '812',
+        'processingCode': '000000',
+        'responseCode': '00',
+        'stan': '107826',
+        'time': '222256',
+        'transactionIdentifier': 'RC3O1U'
+      },
+      'billing': {
+        'address': {
+          'city': 'London',
+          'country': 'GBR',
+          'postcodeZip': 'SW177EP',
+          'stateProvince': 'Greater London',
+          'street': '13 Price Close'
+        }
+      },
+      'device': {
+        'browser': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Safari/605.1.15',
+        'ipAddress': '90.192.27.45'
+      },
+      'gatewayEntryPoint': 'CHECKOUT_VIA_WEBSITE',
+      'merchant': 'REDSEAA',
+      'order': {
+        'amount': 115471.68,
+        'authenticationStatus': 'AUTHENTICATION_SUCCESSFUL',
+        'chargeback': {
+          'amount': 0,
+          'currency': 'EGP'
+        },
+        'creationTime': '2026-08-29T22:22:34.143Z',
+        'currency': 'EGP',
+        'description': 'Hotel Reservation',
+        'id': '965751613',
+        'lastUpdatedTime': '2026-08-29T22:22:57.906Z',
+        'merchantAmount': 115471.68,
+        'merchantCategoryCode': '7011',
+        'merchantCurrency': 'EGP',
+        'status': 'CAPTURED',
+        'totalAuthorizedAmount': 115471.68,
+        'totalCapturedAmount': 115471.68,
+        'totalDisbursedAmount': 0.0,
+        'totalRefundedAmount': 0.0
+      },
+      'response': {
+        'acquirerCode': '00',
+        'acquirerMessage': 'Approved',
+        'cardSecurityCode': {
+          'acquirerCode': 'M',
+          'gatewayCode': 'MATCH'
+        },
+        'cardholderVerification': {
+          'avs': {
+            'acquirerCode': 'X',
+            'gatewayCode': 'ADDRESS_ZIP_MATCH'
+          }
+        },
+        'gatewayCode': 'APPROVED',
+        'gatewayRecommendation': 'NO_ACTION'
+      },
+      'result': 'SUCCESS',
+      'sourceOfFunds': {
+        'provided': {
+          'card': {
+            'brand': 'MASTERCARD',
+            'expiry': {
+              'month': '3',
+              'year': '30'
+            },
+            'fundingMethod': 'DEBIT',
+            'issuerCountryCode': 'GBR',
+            'nameOnCard': 'Xin Myers',
+            'number': '535522xxxxxx3227',
+            'scheme': 'MASTERCARD',
+            'storedOnFile': 'NOT_STORED'
+          }
+        },
+        'type': 'CARD'
+      },
+      'timeOfLastUpdate': '2026-08-29T22:22:57.906Z',
+      'timeOfRecord': '2026-08-29T22:22:56.067Z',
+      'transaction': {
+        'acquirer': {
+          'batch': 20260830,
+          'date': '0830',
+          'id': 'NBE_S2I',
+          'merchantId': '001341000834',
+          'settlementDate': '2026-08-30',
+          'timeZone': '+0300',
+          'transactionId': 'RC3O1U'
+        },
+        'amount': 115471.68,
+        'authenticationStatus': 'AUTHENTICATION_SUCCESSFUL',
+        'authorizationCode': 'ACAPPX',
+        'currency': 'EGP',
+        'id': '1',
+        'receipt': '624122107826',
+        'source': 'INTERNET',
+        'stan': '107826',
+        'terminal': 'NBE00803',
+        'type': 'PAYMENT'
+      },
+      'version': '100'
+    }
+  ]
+}

@@ -76,6 +76,7 @@ class Payment():
         payload = 'apiOperation=RETRIEVE_ORDER&apiPassword=' + self.apiPassword + '&apiUsername=' + self.apiUsername + '&merchant=' + self.merchant + '&order.id=' + self.order_id
         try:
             response = requests.post(self.url, headers=self.create_header(), data=payload)
+            print("response", response)
         except Exception as e:
             _logger.error('HTTPSConnection Pool Connection pool %s', e)
 

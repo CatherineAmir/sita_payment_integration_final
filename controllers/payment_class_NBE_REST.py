@@ -109,7 +109,7 @@ class Payment_REST():
         if self.url.endswith("/"):
             self.url = self.url[:-1]
         url = self.url + f"/merchant/{self.merchant}/order/{self.order_id}"
-
+        print("url",url)
         auth = (self.apiUsername, self.apiPassword)
 
         try:
@@ -121,6 +121,7 @@ class Payment_REST():
         else:
             try:
                 response_dict = response.json()
+                print("response_dict",response_dict)
                 _logger.info("get order response NBE V100 %s", response)
                 return response_dict
             except Exception as e:

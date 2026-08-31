@@ -131,7 +131,7 @@ class Transaction(models.Model):
     client_ref_info = fields.Char(string="Client Reference Info", copy=False, tracking=True)
     jwt_session = fields.Char(string="JWT Session", copy=False, tracking=True)
     session_expired = fields.Char(string="Session Expired", copy=False, tracking=True)
-    @api.constrains('client_name','account_id','account_id.bank_name')
+    @api.constrains('client_name','account_id')
     def check_name_split(self):
         for rec in self:
             if rec.client_name and rec.account_id.bank_name == 'AAIB':
@@ -227,12 +227,15 @@ class Transaction(models.Model):
 
     def get_state_NBE(self, base_url, account_id, order_id):
         try:
+
             if 'rest' in account_id.api_url:
+
                 payment = Payment_REST(account_id.integration_username, account_id.integration_password,
                                   account_id.merchant_id,
                                   order_id.name, account_id.api_url, base_url)
                 order_state = payment.retrieve_order()
             else:
+
                 payment = Payment(account_id.integration_username, account_id.integration_password,
                               account_id.merchant_id,
                               order_id.name, account_id.api_url, base_url)
@@ -241,7 +244,7 @@ class Transaction(models.Model):
             if order_state["result"] == "ERROR":
                 raise ValidationError(_("Error in get order state : %s", order_state["error.explanation"]))
             flag = 0
-            # kashier status is different
+
 
             if order_state['result'] == 'SUCCESS' and order_state['status'] == 'CAPTURED':
                 payment_status = 'done'
@@ -479,7 +482,7 @@ class Transaction(models.Model):
 
     def get_order_state(self):
         base_url = self.env['ir.config_parameter'].sudo().get_param('web.base.url')
-        self.check_link_validity()
+        # self.check_link_validity()
         for order_id in self:
 
             account_id = order_id.account_id
@@ -540,10 +543,15 @@ class Transaction(models.Model):
     def check_link_validity(self):
         order_ids = self.env['transaction'].sudo().search([("state", "not in", ["expired", "done"])])
         for order_id in order_ids:
+
             link_created = order_id.link_created
             valid_till = order_id.link_validity
 
             if link_created:
+                order_id.get_order_state()
+                if order_id.state in ['done']:
+                    continue
+
                 if link_created + timedelta(hours=valid_till) <= datetime.now():
 
                     order_id.link_active = False

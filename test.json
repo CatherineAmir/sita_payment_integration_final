@@ -1,0 +1,169 @@
+{
+  '3dsAcsEci': '05',
+  'amount': 22664.0,
+  'authentication': {
+    '3ds': {
+      'acsEci': '05',
+      'authenticationToken': 'AAcBCSVJEgAAIpUggYI5dVbuV1c=',
+      'transactionId': '90cdf517-7e8b-440e-8e70-9e9191f0e9ec'
+    }
+  },
+  'authenticationStatus': 'AUTHENTICATION_SUCCESSFUL',
+  'authenticationVersion': '3DS2',
+  'billing': {
+    'address': {
+      'city': 'Fresnes',
+      'country': 'FRA',
+      'postcodeZip': '94260',
+      'street': '8 Avenue De La Paix'
+    }
+  },
+  'chargeback': {
+    'amount': 0,
+    'currency': 'EGP'
+  },
+  'creationTime': '2026-08-27T09:59:31.028Z',
+  'currency': 'EGP',
+  'device': {
+    'browser': 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Mobile Safari/537.36',
+    'ipAddress': '86.238.87.87'
+  },
+  'id': 'ord0000000054',
+  'lastUpdatedTime': '2026-08-27T10:05:33.272Z',
+  'merchant': 'REDSEAA',
+  'merchantAmount': 22664.0,
+  'merchantCategoryCode': '7011',
+  'merchantCurrency': 'EGP',
+  'result': 'SUCCESS',
+  'sourceOfFunds': {
+    'provided': {
+      'card': {
+        'brand': 'VISA',
+        'expiry': {
+          'month': '2',
+          'year': '28'
+        },
+        'fundingMethod': 'DEBIT',
+        'nameOnCard': 'Youssef Afquir',
+        'number': '416538xxxxxx3743',
+        'scheme': 'VISA'
+      }
+    },
+    'type': 'CARD'
+  },
+  'status': 'AUTHENTICATED',
+  'totalAuthorizedAmount': 0,
+  'totalCapturedAmount': 0,
+  'totalDisbursedAmount': 0,
+  'totalRefundedAmount': 0,
+  'transaction': [
+    {
+      'authentication': {
+        '3ds': {
+          'acsEci': '05',
+          'authenticationToken': 'AAcBCSVJEgAAIpUggYI5dVbuV1c=',
+          'transactionId': '90cdf517-7e8b-440e-8e70-9e9191f0e9ec'
+        },
+        '3ds2': {
+          '3dsServerTransactionId': '3535eabb-2e11-4182-955d-4ff519c17a07',
+          'acsReference': '3DS_LOA_ACS_EQWO_020301_01221',
+          'acsTransactionId': '17675dc3-7433-48b2-802b-4d3c76bf4154',
+          'authenticationScheme': 'VISA',
+          'directoryServerId': 'A000000003',
+          'dsReference': 'VISA.V 17 0003',
+          'dsTransactionId': '90cdf517-7e8b-440e-8e70-9e9191f0e9ec',
+          'methodSupported': 'NOT_SUPPORTED',
+          'protocolVersion': '2.2.0',
+          'requestorId': '10065253*NAREDSEAA_MPGS',
+          'requestorName': 'red sea hotels',
+          'transactionStatus': 'Y'
+        },
+        'acceptVersions': '3DS1,3DS2',
+        'amount': 22664.0,
+        'channel': 'PAYER_BROWSER',
+        'method': 'OUT_OF_BAND',
+        'payerInteraction': 'REQUIRED',
+        'psd2': {
+          'trustedMerchantStatus': 'NOT_ON_LIST'
+        },
+        'purpose': 'PAYMENT_TRANSACTION',
+        'redirect': {
+          'domainName': 'boursorama-3ds-vdm.wlp-acs.com'
+        },
+        'time': '2026-08-27T09:59:31.039Z',
+        'version': '3DS2'
+      },
+      'billing': {
+        'address': {
+          'city': 'Fresnes',
+          'country': 'FRA',
+          'postcodeZip': '94260',
+          'street': '8 Avenue De La Paix'
+        }
+      },
+      'device': {
+        'browser': 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Mobile Safari/537.36',
+        'ipAddress': '86.238.87.87'
+      },
+      'merchant': 'REDSEAA',
+      'order': {
+        'amount': 22664.0,
+        'authenticationStatus': 'AUTHENTICATION_SUCCESSFUL',
+        'chargeback': {
+          'amount': 0,
+          'currency': 'EGP'
+        },
+        'creationTime': '2026-08-27T09:59:31.028Z',
+        'currency': 'EGP',
+        'id': 'ord0000000054',
+        'lastUpdatedTime': '2026-08-27T10:05:33.272Z',
+        'merchantAmount': 22664.0,
+        'merchantCategoryCode': '7011',
+        'merchantCurrency': 'EGP',
+        'status': 'AUTHENTICATED',
+        'totalAuthorizedAmount': 0,
+        'totalCapturedAmount': 0,
+        'totalDisbursedAmount': 0,
+        'totalRefundedAmount': 0,
+        'valueTransfer': {
+          'accountType': 'NOT_A_TRANSFER'
+        }
+      },
+      'response': {
+        'gatewayCode': 'APPROVED',
+        'gatewayRecommendation': 'PROCEED'
+      },
+      'result': 'SUCCESS',
+      'sourceOfFunds': {
+        'provided': {
+          'card': {
+            'brand': 'VISA',
+            'expiry': {
+              'month': '2',
+              'year': '28'
+            },
+            'fundingMethod': 'DEBIT',
+            'nameOnCard': 'Youssef Afquir',
+            'number': '416538xxxxxx3743',
+            'scheme': 'VISA'
+          }
+        },
+        'type': 'CARD'
+      },
+      'timeOfLastUpdate': '2026-08-27T10:05:33.272Z',
+      'timeOfRecord': '2026-08-27T09:59:30.302Z',
+      'transaction': {
+        'acquirer': {
+          'merchantId': '001341000834'
+        },
+        'amount': 22664.0,
+        'authenticationStatus': 'AUTHENTICATION_SUCCESSFUL',
+        'currency': 'EGP',
+        'id': 'trans-841',
+        'stan': '0',
+        'type': 'AUTHENTICATION'
+      },
+      'version': '65'
+    }
+  ]
+}
