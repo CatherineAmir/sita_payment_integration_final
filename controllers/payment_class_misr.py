@@ -162,7 +162,7 @@ class PaymentMisr():
             }
         }
         body_str = json.dumps(data)
-        # print("body_str", body_str)
+        print("body_str", body_str)
         url = self.url + '/uc/v1/sessions'
         # print("url", url)
         try:

@@ -202,6 +202,7 @@ class PaymentRequest(http.Controller):
         elif kw.get('transient_token'):
             # print("")
             decoded_data = self.extract_client_library(kw.get('transient_token'))
+            print("decoded_data", decoded_data)
             _logger.info("Decoded data: %s", decoded_data)
             order_id = request.env['transaction'].sudo().search([('client_ref_info', '=', decoded_data['details']['clientReferenceInformation']['code'])], limit=1)
             if order_id:
@@ -209,6 +210,32 @@ class PaymentRequest(http.Controller):
                 order_id.sudo().write({
                     'transaction_id': decoded_data['id']
                 })
+                if decoded_data['status'] == 'AUTHORIZED':
+                    order_id.sudo().write({
+                        'transient_token': decoded_data,
+                        'transient_token_status': decoded_data['status'],
+                        'state': 'done'
+                    })
+                elif decoded_data['status'] == 'DECLINED':
+                    order_id.sudo().write({
+                        'transient_token': decoded_data,
+                        'transient_token_status': decoded_data['status'],
+                        'state': 'failed'
+                    })
+                else:
+                    order_id.sudo().write({
+                        'transient_token': decoded_data,
+                        'transient_token_status': decoded_data['status'],
+                    })
+                context = {
+                    'order_id': order_id,
+                    "company_id": order_id.account_id.company_id,
+                    "account": order_id.account_id,
+                    "order": order_id,
+
+                }
+                return self.handel_other_states(context)
+
             # print("decoded_data",decoded_data)
             _logger.info("order_id: %s", order_id)
         elif kw.get('merchantRefNumber'):
