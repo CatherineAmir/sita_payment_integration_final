@@ -483,7 +483,7 @@ class Transaction(models.Model):
 
     def get_order_state(self):
         base_url = self.env['ir.config_parameter'].sudo().get_param('web.base.url')
-        self.check_link_validity()
+
         for order_id in self:
 
             account_id = order_id.account_id
@@ -548,6 +548,13 @@ class Transaction(models.Model):
             valid_till = order_id.link_validity
 
             if link_created:
+                try:
+                    order_id.get_order_state()
+                except Exception as e:
+                    _logger.warning("Error getting order state for order_id %s: %s", order_id.name, e)
+                else:
+                    if order_id.state == 'done':
+                        continue
                 if link_created + timedelta(hours=valid_till) <= datetime.now():
 
                     order_id.link_active = False
