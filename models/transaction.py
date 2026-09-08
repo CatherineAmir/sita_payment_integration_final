@@ -408,13 +408,13 @@ class Transaction(models.Model):
                     "Could not retrieve Misr order state for transaction %s",
                     order_id.transaction_id
                 )
-                order_id.sudo().write({'state': 'not_processed',
+                order_id.sudo().write({
                                        'response_update': order_state,
                                        })
-                _logger.error(
-                    "response_update5555555555555555555 %s",
-                    order_id.response_update
-                )
+                # _logger.error(
+                #     "response_update5555555555555555555 %s",
+                #     order_id.response_update
+                # )
                 return True
             # print("order_state['applicationInformation']['status']",order_state['applicationInformation']['status'])
             if order_state['applicationInformation']['status'] in ['PENDING','TRANSMITTED']:
