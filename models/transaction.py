@@ -241,7 +241,11 @@ class Transaction(models.Model):
                               account_id.merchant_id,
                               order_id.name, account_id.api_url, base_url)
                 order_state = payment.retrieve_order()
-            print("payment.retrieve_order()",payment.retrieve_order())
+            try:
+                order_id.message_post(body=f"Retrieving order state from NBE.{order_state}" or "")
+            except Exception as e:
+                _logger.error("Exception in Get NBE Order State %s ", e)
+
             if order_state["result"] == "ERROR":
                 raise ValidationError(_("Error in get order state : %s", order_state["error.explanation"]))
             flag = 0
