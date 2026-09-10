@@ -77,13 +77,15 @@ class Payment_REST():
             json=payload,
             timeout=30,
         )
-        print("response", response)
+        _logger.info("Api NBE v100  authorize %s ", url)
+        _logger.info("response %s of authorize api result V100",response)
+        # print("response", response)
         response.raise_for_status()
-        print(response.json())
+        # print(response.json())
         response_dict = response.json()
         # print("response", response)
         # response_dict = self.response_handler(response.content.decode())
-        print("response_dict", response_dict)
+        # print("response_dict", response_dict)
 
         try:
             self.result = response_dict.get('result', "")

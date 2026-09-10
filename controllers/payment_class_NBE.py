@@ -48,7 +48,8 @@ class Payment():
         response = requests.post(self.url, headers=self.create_header(), data=payload)
 
         response_dict = self.response_handler(response.content.decode())
-        print("response_dict", response_dict)
+        _logger.info("url nbe v65:%s",self.url)
+        _logger.info("Authorize Response NBE NVP v65: %s", response_dict)
 
         try:
             self.result = response_dict['result']

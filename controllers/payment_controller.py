@@ -272,7 +272,8 @@ class PaymentRequest(http.Controller):
         try:
             valid_till = order_id.link_validity
             if 'rest' in account_id.api_url:
-                print("rest")
+                _logger.info("nbe v100 rest")
+
                 # "rest v 100"
                 payment=Payment_REST(account_id.integration_username, account_id.integration_password,
                               account_id.merchant_id, order_id.name, account_id.api_url, base_url)
