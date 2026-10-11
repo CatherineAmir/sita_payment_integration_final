@@ -42,18 +42,20 @@ class account_manager(models.Model):
 
     @api.depends('company_id','currency_id')
     def _compute_name(self):
-        if self.company_id and self.currency_id:
-            self.name=self.company_id.name +" " + self.currency_id.name
-        else :
-            self.name=''
+        for r in self:
+            if r.company_id and r.currency_id:
+                r.name=r.company_id.name +" " + r.currency_id.name
+            else :
+                r.name=''
 
 
     @api.depends('merchant_id')
     def compute_api_user_name(self):
-        if self.merchant_id:
-            self.integration_username='merchant.'+self.merchant_id
-        else:
-            self.merchant_id=False
+        for r in self:
+            if r.merchant_id:
+                r.integration_username='merchant.'+r.merchant_id
+            else:
+                r.merchant_id=False
 
 
 
