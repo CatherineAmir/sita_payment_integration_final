@@ -36,11 +36,13 @@
         'views/home.xml',
         'views/transaction_actions.xml',
         # 'views/dashboard.xml',
-        'views/dashboard_owl.xml',
+        # 'views/dashboard_owl.xml',
+        'views/dashboard_v2.xml',
         'templates/website_view_inherit.xml',
         'reports/transaction_single_report.xml',
         'templates/footer.xml',
         'templates/header.xml',
+        'templates/checkout_parts.xml',
         'templates/home_qnb.xml',
 
         'templates/home_nbe.xml',
@@ -69,6 +71,7 @@
 
             "sita_payment_integration/static/src/components/**/*.js",
             "sita_payment_integration/static/src/components/**/*.xml",
+            "sita_payment_integration/static/src/components/dashboard_v2/dashboard_v2.scss",
             'https://www.gstatic.com/charts/loader.js',
             'sita_payment_integration/static/styles/sita_pay.css'
         ]

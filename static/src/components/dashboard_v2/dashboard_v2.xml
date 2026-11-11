@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="sita_payment_integration.DashboardV2">
+        <div class="o_sp2 o_action h-100 overflow-auto">
+            <div class="container-fluid py-3 px-4">
+
+                <!-- Header -->
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <img src="/sita_payment_integration/static/src/img/sita-pay-removebg-preview.png"
+                             alt="SITA PAY" class="o_sp2_logo"/>
+                        <div>
+                            <h2 class="mb-0">Payments overview</h2>
+                            <div class="text-muted small">
+                                <t t-esc="periodLabel"/>
+                                <span t-if="state.data" class="ms-1">
+                                    · compared with <t t-esc="state.data.period.prev_from"/> → <t t-esc="state.data.period.prev_to"/>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-light border" t-on-click="() => this.load()" t-att-disabled="state.loading">
+                        <i t-attf-class="fa fa-refresh me-1 {{ state.loading ? 'fa-spin' : '' }}"/> Refresh
+                    </button>
+                </div>
+
+                <!-- Filters: one row above the charts -->
+                <div class="o_sp2_card p-3 mb-3">
+                    <div class="d-flex flex-wrap align-items-end gap-3">
+                        <div>
+                            <div class="o_sp2_label">Period</div>
+                            <div class="btn-group btn-group-sm flex-wrap" role="group">
+                                <t t-foreach="presets" t-as="p" t-key="p.key">
+                                    <button type="button"
+                                            t-attf-class="btn {{ state.filters.preset === p.key ? 'btn-primary' : 'btn-outline-secondary' }}"
+                                            t-on-click="() => this.onPreset(p.key)" t-esc="p.label"/>
+                                </t>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="o_sp2_label" for="sp2_from">From</label>
+                            <input id="sp2_from" type="date" class="form-control form-control-sm"
+                                   t-att-value="state.filters.date_from"
+                                   t-on-change="(ev) => this.onDateChange('date_from', ev)"/>
+                        </div>
+                        <div>
+                            <label class="o_sp2_label" for="sp2_to">To</label>
+                            <input id="sp2_to" type="date" class="form-control form-control-sm"
+                                   t-att-value="state.filters.date_to"
+                                   t-on-change="(ev) => this.onDateChange('date_to', ev)"/>
+                        </div>
+                        <div t-if="state.options.companies.length > 1">
+                            <label class="o_sp2_label" for="sp2_hotel">Hotel</label>
+                            <select id="sp2_hotel" class="form-select form-select-sm"
+                                    t-on-change="(ev) => this.onFilter('company_id', ev)">
+                                <option value="0" t-att-selected="!state.filters.company_id">All hotels</option>
+                                <t t-foreach="state.options.companies" t-as="c" t-key="c.id">
+                                    <option t-att-value="c.id" t-att-selected="state.filters.company_id == c.id" t-esc="c.name"/>
+                                </t>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="o_sp2_label" for="sp2_cur">Currency</label>
+                            <select id="sp2_cur" class="form-select form-select-sm"
+                                    t-on-change="(ev) => this.onFilter('currency_id', ev)">
+                                <option value="0" t-att-selected="!state.filters.currency_id">All currencies</option>
+                                <t t-foreach="state.options.currencies" t-as="c" t-key="c.id">
+                                    <option t-att-value="c.id" t-att-selected="state.filters.currency_id == c.id" t-esc="c.name"/>
+                                </t>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="o_sp2_label" for="sp2_bank">Bank / gateway</label>
+                            <select id="sp2_bank" class="form-select form-select-sm"
+                                    t-on-change="(ev) => this.onFilter('bank_name', ev)">
+                                <option value="" t-att-selected="!state.filters.bank_name">All banks</option>
+                                <t t-foreach="bankOptions" t-as="b" t-key="b.id">
+                                    <option t-att-value="b.id" t-att-selected="state.filters.bank_name === b.id" t-esc="b.name"/>
+                                </t>
+                            </select>
+                        </div>
+                        <button class="btn btn-sm btn-link ms-auto" t-on-click="() => this.resetFilters()">Reset filters</button>
+                    </div>
+                </div>
+
+                <div t-if="state.error" class="alert alert-danger" t-esc="state.error"/>
+
+                <t t-if="state.data">
+                    <t t-set="d" t-value="state.data"/>
+
+                    <!-- Revenue KPIs, one card per currency -->
+                    <div class="row g-3 mb-3">
+                        <div t-if="!d.kpis.length" class="col-12">
+                            <div class="o_sp2_card p-4 text-center text-muted">No collected payments in this period.</div>
+                        </div>
+                        <t t-foreach="d.kpis" t-as="k" t-key="k.currency_id">
+                            <div class="col-12 col-xl-6">
+                                <div class="o_sp2_card p-3 h-100">
+                                    <div class="d-flex align-items-center justify-content-between mb-2">
+                                        <span class="o_sp2_label mb-0">
+                                            <span class="o_sp2_swatch" t-attf-style="background: {{ currencyColor(k.currency) }}"/>
+                                            Collected · <t t-esc="k.currency"/>
+                                        </span>
+                                        <a href="#" class="small" t-on-click.prevent="() => this.openCollected(k.currency_id)">View payments →</a>
+                                    </div>
+                                    <div class="d-flex flex-wrap align-items-baseline gap-2">
+                                        <span class="o_sp2_hero" t-esc="fmtAmount(k.amount)"/>
+                                        <span class="text-muted" t-esc="k.currency"/>
+                                    </div>
+                                    <div t-attf-class="small mb-3 {{ changeClass(k.amount_change) }}" t-esc="changeLabel(k.amount_change)"/>
+                                    <div class="row g-2 text-center">
+                                        <div class="col-6 col-md-3">
+                                            <div class="o_sp2_mini">
+                                                <div class="o_sp2_mini_val" t-esc="fmtAmount(k.count)"/>
+                                                <div class="o_sp2_mini_lbl">Payments</div>
+                                                <div t-attf-class="o_sp2_mini_delta {{ changeClass(k.count_change) }}"
+                                                     t-esc="k.count_change === null ? '—' : (k.count_change >= 0 ? '▲ ' : '▼ ') + Math.abs(k.count_change) + '%'"/>
+                                            </div>
+                                        </div>
+                                        <div class="col-6 col-md-3">
+                                            <div class="o_sp2_mini">
+                                                <div class="o_sp2_mini_val" t-esc="fmtAmount(k.avg_ticket)"/>
+                                                <div class="o_sp2_mini_lbl">Avg. payment</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-6 col-md-3">
+                                            <div class="o_sp2_mini o_sp2_clickable" t-on-click="() => this.openRefunds(k.currency_id)">
+                                                <div class="o_sp2_mini_val" t-esc="fmtAmount(k.refunded_amount)"/>
+                                                <div class="o_sp2_mini_lbl">Refunded (<t t-esc="k.refunded_count"/>)</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-6 col-md-3">
+                                            <div class="o_sp2_mini">
+                                                <div class="o_sp2_mini_val" t-esc="fmtAmount(k.net_amount)"/>
+                                                <div class="o_sp2_mini_lbl">Net collected</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+
+                    <!-- Operational health tiles -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-6 col-lg-3">
+                            <div class="o_sp2_card p-3 h-100">
+                                <div class="o_sp2_label">Payment success rate</div>
+                                <div class="o_sp2_tile" t-esc="d.status.success_rate === null ? '—' : d.status.success_rate + '%'"/>
+                                <div class="small text-muted">Paid ÷ (paid + failed + expired)</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-lg-3">
+                            <div class="o_sp2_card p-3 h-100">
+                                <div class="o_sp2_label">Link conversion</div>
+                                <div class="o_sp2_tile" t-esc="d.status.conversion_rate === null ? '—' : d.status.conversion_rate + '%'"/>
+                                <div class="small text-muted">Links created in period that got paid</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-lg-3">
+                            <div class="o_sp2_card p-3 h-100">
+                                <div class="o_sp2_label">Links created</div>
+                                <div class="o_sp2_tile" t-esc="fmtAmount(d.status.total)"/>
+                                <div class="small text-muted"><t t-esc="d.status.counts.pending + d.status.counts.not_processed"/> still open</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-lg-3">
+                            <div t-attf-class="o_sp2_card p-3 h-100 o_sp2_clickable {{ d.expiring_count ? 'o_sp2_warn' : '' }}"
+                                 t-on-click="() => this.openExpiring()">
+                                <div class="o_sp2_label">
+                                    <i t-if="d.expiring_count" class="fa fa-exclamation-triangle me-1"/>Expiring in 24h
+                                </div>
+                                <div class="o_sp2_tile" t-esc="d.expiring_count"/>
+                                <div class="small text-muted">Unpaid links about to expire</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trend + status -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-xl-8">
+                            <div class="o_sp2_card p-3 h-100">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+                                    <div>
+                                        <h5 class="mb-0">Collected – last 12 months</h5>
+                                        <div class="small text-muted">By verification date, ending <t t-esc="d.trend.labels[11]"/></div>
+                                    </div>
+                                    <div class="btn-group btn-group-sm" t-if="d.trend.series.length > 1">
+                                        <t t-foreach="d.trend.series" t-as="s" t-key="s.currency">
+                                            <button t-attf-class="btn {{ state.chartCurrency === s.currency ? 'btn-primary' : 'btn-outline-secondary' }}"
+                                                    t-on-click="() => this.setChartCurrency(s.currency)" t-esc="s.currency"/>
+                                        </t>
+                                    </div>
+                                </div>
+                                <div class="o_sp2_chart" t-if="d.trend.series.length">
+                                    <canvas t-ref="trendChart"/>
+                                </div>
+                                <div t-else="" class="o_sp2_empty">No payments in the last 12 months.</div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-xl-4">
+                            <div class="o_sp2_card p-3 h-100">
+                                <h5 class="mb-0">Payment links by status</h5>
+                                <div class="small text-muted mb-2">Links created in the period · click to drill down</div>
+                                <t t-if="d.status.total">
+                                    <div class="o_sp2_donut">
+                                        <canvas t-ref="statusChart"/>
+                                        <div class="o_sp2_donut_center">
+                                            <div class="o_sp2_tile mb-0" t-esc="fmtAmount(d.status.total)"/>
+                                            <div class="small text-muted">links</div>
+                                        </div>
+                                    </div>
+                                    <ul class="list-unstyled mt-3 mb-0">
+                                        <t t-foreach="statusRows" t-as="r" t-key="r.key">
+                                            <li class="d-flex align-items-center py-1 o_sp2_clickable" t-on-click="() => this.openState(r.key)">
+                                                <span class="o_sp2_swatch" t-attf-style="background: {{ stateColors[r.key] }}"/>
+                                                <span class="flex-grow-1" t-esc="r.label"/>
+                                                <span class="fw-semibold me-2" t-esc="r.count"/>
+                                                <span class="text-muted small o_sp2_pct" t-esc="r.pct + '%'"/>
+                                            </li>
+                                        </t>
+                                    </ul>
+                                </t>
+                                <div t-else="" class="o_sp2_empty">No links created in this period.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Breakdown by hotel / bank -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-xl-6">
+                            <div class="o_sp2_card p-3 h-100">
+                                <h5 class="mb-0">Collected by hotel</h5>
+                                <div class="small text-muted mb-2">
+                                    <t t-esc="state.chartCurrency or ''"/> · top 10 · click a bar to filter
+                                </div>
+                                <div class="o_sp2_chart" t-if="d.by_hotel.length and state.chartCurrency"><canvas t-ref="hotelChart"/></div>
+                                <div t-else="" class="o_sp2_empty">No data.</div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-xl-6">
+                            <div class="o_sp2_card p-3 h-100">
+                                <h5 class="mb-0">Collected by bank / gateway</h5>
+                                <div class="small text-muted mb-2">
+                                    <t t-esc="state.chartCurrency or ''"/> · click a bar to filter
+                                </div>
+                                <div class="o_sp2_chart" t-if="d.by_bank.length and state.chartCurrency"><canvas t-ref="bankChart"/></div>
+                                <div t-else="" class="o_sp2_empty">No data.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action lists -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-12 col-xl-4">
+                            <div class="o_sp2_card p-3 h-100">
+                                <h5 class="mb-0">Top failure reasons</h5>
+                                <div class="small text-muted mb-3">Failed payments in the period</div>
+                                <t t-if="d.failure_reasons.length">
+                                    <t t-foreach="d.failure_reasons" t-as="f" t-key="f_index">
+                                        <div class="mb-2">
+                                            <div class="d-flex justify-content-between small">
+                                                <span class="text-truncate me-2" t-att-title="f.reason" t-esc="f.reason"/>
+                                                <span class="fw-semibold" t-esc="f.count"/>
+                                            </div>
+                                            <div class="o_sp2_bar"><div t-attf-style="width: {{ f.count / maxFailure * 100 }}%"/></div>
+                                        </div>
+                                    </t>
+                                </t>
+                                <div t-else="" class="o_sp2_empty">No failed payments 🎉</div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-xl-4">
+                            <div class="o_sp2_card p-3 h-100">
+                                <h5 class="mb-0">Links expiring soon</h5>
+                                <div class="small text-muted mb-2">Follow up with the guest before expiry</div>
+                                <table class="table table-sm table-hover mb-0" t-if="d.expiring.length">
+                                    <tbody>
+                                        <tr t-foreach="d.expiring" t-as="t" t-key="t.id" class="o_sp2_clickable" t-on-click="() => this.openRecord(t.id)">
+                                            <td>
+                                                <div class="fw-semibold" t-esc="t.guest or t.name"/>
+                                                <div class="small text-muted"><t t-esc="t.hotel"/> · <t t-esc="t.name"/></div>
+                                            </td>
+                                            <td class="text-end text-nowrap">
+                                                <div><t t-esc="fmtAmount(t.amount, 2)"/> <t t-esc="t.currency"/></div>
+                                                <div class="small o_sp2_down" t-esc="fmtRelative(t.expire_on)"/>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <div t-else="" class="o_sp2_empty">Nothing expiring in the next 24h.</div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-xl-4">
+                            <div class="o_sp2_card p-3 h-100">
+                                <h5 class="mb-0">Latest payments</h5>
+                                <div class="small text-muted mb-2">Most recent verified in the period</div>
+                                <table class="table table-sm table-hover mb-0" t-if="d.recent.length">
+                                    <tbody>
+                                        <tr t-foreach="d.recent" t-as="t" t-key="t.id" class="o_sp2_clickable" t-on-click="() => this.openRecord(t.id)">
+                                            <td>
+                                                <div class="fw-semibold" t-esc="t.guest or t.name"/>
+                                                <div class="small text-muted"><t t-esc="t.bank"/> · <t t-esc="fmtDate(t.verified_on)"/></div>
+                                            </td>
+                                            <td class="text-end text-nowrap">
+                                                <div><t t-esc="fmtAmount(t.amount, 2)"/> <t t-esc="t.currency"/></div>
+                                                <span class="badge rounded-pill o_sp2_badge"
+                                                      t-attf-style="--sp2-state: {{ stateColors[t.state] }}" t-esc="t.state_label"/>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <div t-else="" class="o_sp2_empty">No payments yet.</div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+                <div t-elif="state.loading" class="text-center text-muted py-5">
+                    <i class="fa fa-circle-o-notch fa-spin fa-2x"/>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

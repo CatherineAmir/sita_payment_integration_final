@@ -9,25 +9,25 @@
             <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
                   integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T"
                   crossorigin="anonymous"/>
-            <link rel="stylesheet" href="/sita_payment_integration/static/src/style.css"/>
+            <link rel="stylesheet" href="/sita_payment_integration/static/src/style.css?v=4"/>
             <link rel="stylesheet" href="/sita_payment_integration/static/src/xml/page_css.css"/>
 
-
-                <div class="container">
-                    <t t-call="sita_payment_integration.header"/>
-                    <div class="container my-5">
-                        <div class="alert alert-success" role="alert">
-                            Payment is successfully done for order : <t t-esc="order_id.name"/>
-                        </div>
-
-                    </div>
-
-
+            <div class="container my-3 sp-page">
+                <t t-call="sita_payment_integration.header"/>
+                <div class="sp-checkout">
+                    <t t-call="sita_payment_integration.status_card">
+                        <t t-set="tone" t-value="'success'"/>
+                        <t t-set="title">Payment successful</t>
+                        <t t-set="actions">
+                            <button type="button" class="btn sp-btn-ghost" onclick="window.print()">Print receipt</button>
+                        </t>
+                        Thank you! Your payment has been received successfully.
+                        You can safely close this page.
+                    </t>
                 </div>
+            </div>
 
             <t t-call="sita_payment_integration.footer"/>
         </template>
-
-
     </data>
 </odoo>

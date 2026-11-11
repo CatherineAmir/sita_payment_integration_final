@@ -9,31 +9,25 @@
             <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
                   integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T"
                   crossorigin="anonymous"/>
-            <link rel="stylesheet" href="/sita_payment_integration/static/src/style.css"/>
+            <link rel="stylesheet" href="/sita_payment_integration/static/src/style.css?v=4"/>
             <link rel="stylesheet" href="/sita_payment_integration/static/src/xml/page_css.css"/>
 
-
-                <div class="container">
-                    <t t-call="sita_payment_integration.header"/>
-                    <div class="container my-5">
-
-        <div class="alert alert-danger" role="alert">
-            <h1>oops something went error</h1>
-            <h2><em>{{error_cause}}</em> because <em>{{error_explanation}}</em></h2>
-            <h2>please contact your service provider</h2>
-        </div>
-
-
-
-
-    </div>
-
-
+            <div class="container my-3 sp-page">
+                <t t-call="sita_payment_integration.header"/>
+                <div class="sp-checkout">
+                    <t t-call="sita_payment_integration.status_card">
+                        <t t-set="tone" t-value="'danger'"/>
+                        <t t-set="title">Something went wrong</t>
+                        <t t-set="actions">
+                            <button type="button" class="btn sp-btn-ghost" onclick="window.location.reload()">Try again</button>
+                        </t>
+                        We couldn't start the payment session with the bank.
+                        Please try again in a few minutes or contact your service provider.
+                    </t>
                 </div>
+            </div>
 
             <t t-call="sita_payment_integration.footer"/>
         </template>
-
-
     </data>
 </odoo>

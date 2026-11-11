@@ -1,79 +1,73 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
-<!--        <template id="footer" name="footer">-->
-<!--            <footer class="footer mb-0" style="position: fixed; bottom: 0; left: 0; width: 100%;">-->
-<!--    <div class="container">-->
-<!--        <div class="row">-->
-<!--            <h3>Sponsored by</h3>-->
-<!--        </div>-->
-<!--        <div class="row">-->
-<!--            <div class="col-md-4 col-sm-0"></div>-->
-<!--            <div class="col-md-2 col-sm-6 col firstLogo">-->
-<!--                <t t-if="account.bank_name=='NBE'">-->
-<!--                    <img src="/sita_payment_integration/static/src/img/nbe.jpg" class="rounded float-right" alt="" style="width:100px;height:100px;"/>-->
-<!--                </t>-->
-
-<!--                <t t-else="">-->
-<!--                     <img src="/sita_payment_integration/static/src/img/qnb.jpg" class="rounded float-right" alt="" style="width:100px;height:100px;"/>-->
-<!--                </t>-->
-
-<!--            </div>-->
-<!--            <div class="col-md-2 col-sm-6 col">-->
-<!--                <img src="/sita_payment_integration/static/src/img/sita.jpg" class="rounded float-left" alt="" style="width:100px;height:100px;"/>-->
-<!--            </div>-->
-<!--            <div class="col-md-4 col-sm-0"></div>-->
-<!--        </div>-->
-<!--    </div>-->
-<!--    <div class="copy">-->
-<!--        Copyright 2018 - 2026 <a href="https://sita-eg.com">Sita Egypt</a>-->
-<!--    </div>-->
-<!--</footer>-->
-<!--        </template>-->
-
         <template id="footer" name="footer">
-    <footer class="footer mb-0">
-        <div class="container">
-            <div class="row justify-content-center">
-                <h3>Sponsored by</h3>
-            </div>
-            <div class="row justify-content-center align-items-center">
-                <div class="col-auto">
-                    <t t-if="account.bank_name=='NBE'">
-                        <img src="/sita_payment_integration/static/src/img/nbe.jpg"
-                             class="rounded" alt="" style="width:100px;height:100px;"/>
-                    </t>
-                    <t t-elif="account.bank_name=='Kashier'">
-                        <img src="/sita_payment_integration/static/src/img/kashier_logo.png"
-                             class="rounded" alt="" style="width:100px;height:100px;"/>
-                    </t>
-                    <t t-elif="account.bank_name=='Fawry'">
-                        <img src="/sita_payment_integration/static/src/img/fawry.png"
-                             class="rounded" alt="" style="width:100px;height:100px;"/>
-                    </t>
-                     <t t-elif="account.bank_name=='Misr'">
-                        <img src="/sita_payment_integration/static/src/img/misr.svg"
-                             class="rounded" alt="" style="width:100px;height:100px;"/>
-                    </t>
-                     <t t-elif="account.bank_name=='AAIB'">
-                        <img src="/sita_payment_integration/static/src/img/AAIB.png"
-                             class="rounded" alt="" style="width:100px;height:100px;"/>
-                    </t>
-                    <t t-else="">
-                        <img src="/sita_payment_integration/static/src/img/qnb.jpg"
-                             class="rounded" alt="" style="width:100px;height:100px;"/>
-                    </t>
+            <t t-set="bank" t-value="account and account.bank_name or ''"/>
+            <t t-set="bank_logo" t-value="{
+                'NBE': '/sita_payment_integration/static/src/img/nbe.jpg',
+                'Kashier': '/sita_payment_integration/static/src/img/kashier_logo.png',
+                'Fawry': '/sita_payment_integration/static/src/img/fawry.png',
+                'Misr': '/sita_payment_integration/static/src/img/misr.svg',
+                'AAIB': '/sita_payment_integration/static/src/img/AAIB.png',
+            }.get(bank, '/sita_payment_integration/static/src/img/qnb.jpg')"/>
+
+            <footer class="footer sp-footer mb-0">
+                <div class="sp-footer__wave" aria-hidden="true">
+                    <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+                        <path d="M0,32 C240,64 480,0 720,24 C960,48 1200,8 1440,32 L1440,60 L0,60 Z"/>
+                    </svg>
                 </div>
-                <div class="col-auto">
-                    <img src="/sita_payment_integration/static/src/img/sita.jpg"
-                         class="rounded" alt="" style="width:100px;height:100px;"/>
+
+                <div class="sp-footer__body">
+                    <div class="container">
+                        <p class="sp-footer__label">In partnership with</p>
+
+                        <div class="sp-partners">
+                            <div class="sp-partner">
+                                <img t-att-src="bank_logo" t-att-alt="bank or 'Bank'"/>
+                            </div>
+                            <span class="sp-partners__plus" aria-hidden="true">+</span>
+                            <a class="sp-partner" href="https://sita-eg.com" target="_blank" rel="noopener">
+                                <img src="/sita_payment_integration/static/src/img/sita.jpg" alt="SITA Egypt"/>
+                            </a>
+                        </div>
+
+                        <ul class="sp-trust">
+                            <li>
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                    <path d="M9 12l2 2 4-4"/>
+                                </svg>
+                                PCI DSS compliant
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="4" y="11" width="16" height="10" rx="2"/>
+                                    <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                                </svg>
+                                SSL secured
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="5" width="20" height="14" rx="2"/>
+                                    <path d="M2 10h20"/>
+                                </svg>
+                                Card details never stored
+                            </li>
+                        </ul>
+                    </div>
                 </div>
-            </div>
-        </div>
-        <div class="copy">
-            Copyright 2018 - 2026 <a href="https://sita-eg.com">Sita Egypt</a>
-        </div>
-    </footer>
-</template>
+
+                <div class="sp-footer__bottom">
+                    <div class="container">
+                        <span>© 2018 – 2026 <a href="https://sita-eg.com" target="_blank" rel="noopener">SITA Egypt</a>. All rights reserved.</span>
+                        <span class="sp-footer__powered">Powered by <strong>SITA Pay</strong></span>
+                    </div>
+                </div>
+            </footer>
+        </template>
     </data>
 </odoo>

@@ -1,0 +1,93 @@
+// SITA PAY Dashboard v2 — scoped to .o_sp2 so it cannot leak into other views.
+.o_sp2 {
+    --sp2-surface: var(--o-view-background-color, #fff);
+    --sp2-page: var(--o-webclient-background-color, #f7f8fb);
+    --sp2-border: rgba(133, 145, 167, 0.25);
+    --sp2-muted: #6a768d;
+    --sp2-up: #1f7a45;
+    --sp2-down: #c03a3a;
+    --sp2-accent: #3a92b5;
+    background: var(--sp2-page);
+
+    .o_sp2_logo { height: 48px; width: auto; }
+
+    .o_sp2_card {
+        background: var(--sp2-surface);
+        border: 1px solid var(--sp2-border);
+        border-radius: 10px;
+    }
+    .o_sp2_label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--sp2-muted);
+        margin-bottom: 0.35rem;
+        display: block;
+    }
+    .o_sp2_hero { font-size: 2.25rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .o_sp2_tile { font-size: 1.75rem; font-weight: 700; font-variant-numeric: tabular-nums; margin-bottom: 0.15rem; }
+
+    .o_sp2_mini {
+        border-radius: 8px;
+        background: var(--sp2-page);
+        padding: 0.6rem 0.4rem;
+        height: 100%;
+    }
+    .o_sp2_mini_val { font-weight: 700; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+    .o_sp2_mini_lbl { font-size: 0.75rem; color: var(--sp2-muted); }
+    .o_sp2_mini_delta { font-size: 0.75rem; }
+
+    .o_sp2_up { color: var(--sp2-up); }
+    .o_sp2_down { color: var(--sp2-down); }
+
+    .o_sp2_swatch {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        margin-right: 0.5rem;
+        vertical-align: baseline;
+        flex: none;
+    }
+    .o_sp2_pct { width: 3rem; text-align: right; }
+
+    .o_sp2_chart { position: relative; height: 300px; }
+    .o_sp2_donut { position: relative; height: 200px; }
+    .o_sp2_donut_center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+    }
+    .o_sp2_empty {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 160px;
+        color: var(--sp2-muted);
+    }
+
+    .o_sp2_bar {
+        height: 6px;
+        border-radius: 3px;
+        background: var(--sp2-page);
+        > div { height: 100%; border-radius: 3px; background: #d64545; }
+    }
+
+    .o_sp2_badge {
+        background: color-mix(in srgb, var(--sp2-state) 16%, transparent);
+        color: inherit;
+        border: 1px solid var(--sp2-state);
+        font-weight: 500;
+    }
+
+    .o_sp2_clickable { cursor: pointer; }
+    .o_sp2_card.o_sp2_clickable:hover { border-color: var(--sp2-accent); }
+    .o_sp2_warn { border-left: 4px solid #eda100; }
+
+    .table td { vertical-align: middle; }
+}

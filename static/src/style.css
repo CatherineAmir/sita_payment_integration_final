@@ -50,3 +50,655 @@ footer h3 {
     background-color: var(--cta_color);
     border-color: var(--cta_color);
 }
+
+/* =========================================================
+   SITA Pay — Header / Footer (namespaced: .sp-*)
+   ========================================================= */
+:root {
+    --sp-primary: #0e7c9a;
+    --sp-primary-2: #17a2b8;
+    --sp-accent: #22d3c5;
+    --sp-ink: #0f1b2d;
+    --sp-muted: #64748b;
+    --sp-surface: #ffffff;
+    --sp-border: rgba(15, 27, 45, 0.08);
+    --sp-footer-1: #0b1626;
+    --sp-footer-2: #10243a;
+    --sp-radius: 18px;
+    --sp-shadow: 0 10px 30px -12px rgba(15, 27, 45, 0.18), 0 2px 6px rgba(15, 27, 45, 0.04);
+    --sp-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    font-family: var(--sp-font);
+    background:
+        radial-gradient(1200px 400px at 10% -10%, rgba(23, 162, 184, 0.10), transparent 60%),
+        radial-gradient(900px 350px at 110% 0%, rgba(34, 211, 197, 0.08), transparent 60%),
+        #f6f8fb;
+    color: var(--sp-ink);
+}
+
+/* ---------- Header ---------- */
+.sp-header {
+    position: relative;
+    background: var(--sp-surface);
+    border: 1px solid var(--sp-border);
+    border-radius: var(--sp-radius);
+    box-shadow: var(--sp-shadow);
+    overflow: hidden;
+    animation: sp-fade-down .5s ease both;
+}
+
+.sp-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 24px;
+    flex-wrap: wrap;
+}
+
+.sp-header__accent {
+    height: 4px;
+    background: linear-gradient(90deg, var(--sp-primary), var(--sp-primary-2), var(--sp-accent));
+}
+
+.sp-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.sp-brand__logo {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    border-radius: 14px;
+    background: #fff;
+    border: 1px solid var(--sp-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 6px;
+}
+
+.sp-brand__logo img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.sp-brand__initial {
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, var(--sp-primary), var(--sp-accent));
+}
+
+.sp-brand__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.sp-brand__name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sp-brand__tagline {
+    font-size: .8rem;
+    color: var(--sp-muted);
+    font-weight: 500;
+}
+
+.sp-secure {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px 8px 8px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    color: #047857;
+}
+
+.sp-secure__icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #10b981;
+    color: #fff;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, .45);
+    animation: sp-pulse 2.4s ease-out infinite;
+}
+
+.sp-secure__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+.sp-secure__text strong { font-size: .85rem; font-weight: 600; }
+.sp-secure__text small  { font-size: .7rem; color: #059669; }
+
+/* ---------- Footer ---------- */
+footer.sp-footer {
+    position: relative;
+    background: linear-gradient(180deg, var(--sp-footer-2), var(--sp-footer-1));
+    color: rgba(255, 255, 255, .85);
+    margin-top: 48px;
+    font-family: var(--sp-font);
+}
+
+.sp-footer__wave {
+    position: absolute;
+    top: -59px;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    line-height: 0;
+}
+
+.sp-footer__wave svg { width: 100%; height: 100%; display: block; }
+.sp-footer__wave path { fill: var(--sp-footer-2); }
+
+.sp-footer__body {
+    padding: 28px 0 24px;
+    text-align: center;
+}
+
+.sp-footer__label {
+    text-transform: uppercase;
+    letter-spacing: .18em;
+    font-size: .72rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, .55);
+    margin: 0 0 16px;
+}
+
+.sp-partners {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.sp-partner {
+    width: 112px;
+    height: 72px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px -10px rgba(0, 0, 0, .5);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.sp-partner:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px -10px rgba(34, 211, 197, .45);
+}
+
+.sp-partner img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.sp-partners__plus {
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, .4);
+}
+
+.sp-trust {
+    list-style: none;
+    padding: 0;
+    margin: 22px 0 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.sp-trust li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: .78rem;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 255, 255, .10);
+    color: rgba(255, 255, 255, .8);
+}
+
+.sp-trust svg { color: var(--sp-accent); }
+
+.sp-footer__bottom {
+    border-top: 1px solid rgba(255, 255, 255, .08);
+    padding: 14px 0;
+    font-size: .8rem;
+    color: rgba(255, 255, 255, .55);
+}
+
+.sp-footer__bottom .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.sp-footer__bottom a {
+    color: var(--sp-accent);
+    text-decoration: none;
+}
+
+.sp-footer__bottom a:hover { text-decoration: underline; }
+.sp-footer__powered strong { color: #fff; font-weight: 600; }
+
+/* ---------- Motion ---------- */
+@keyframes sp-fade-down {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes sp-pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(16, 185, 129, .45); }
+    70%  { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sp-header, .sp-secure__icon, .sp-partner { animation: none; transition: none; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 575.98px) {
+    .sp-header__inner { padding: 14px 16px; }
+    .sp-brand__logo { width: 52px; height: 52px; flex-basis: 52px; }
+    .sp-brand__name { font-size: 1.05rem; }
+    .sp-secure { width: 100%; justify-content: center; }
+    .sp-partner { width: 96px; height: 62px; }
+    .sp-footer__bottom .container { justify-content: center; text-align: center; }
+}
+
+/* =========================================================
+   SITA Pay — Checkout (home pages)
+   ========================================================= */
+.sp-page { max-width: 760px; }
+
+.sp-checkout {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    animation: sp-fade-up .5s .08s ease both;
+}
+
+.sp-card {
+    background: var(--sp-surface);
+    border: 1px solid var(--sp-border);
+    border-radius: var(--sp-radius);
+    box-shadow: var(--sp-shadow);
+    padding: 24px;
+}
+
+/* Summary */
+.sp-summary { padding: 0; overflow: hidden; }
+
+.sp-summary__amount {
+    padding: 24px;
+    color: #fff;
+    background:
+        radial-gradient(400px 160px at 100% 0%, rgba(34, 211, 197, .35), transparent 70%),
+        linear-gradient(135deg, var(--sp-primary), var(--sp-primary-2));
+}
+
+.sp-summary__label {
+    display: block;
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    font-weight: 600;
+    opacity: .8;
+    margin-bottom: 6px;
+}
+
+.sp-summary__value {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.sp-summary__currency {
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .18);
+}
+
+.sp-summary__number {
+    font-size: 2.4rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    word-break: break-all;
+}
+
+.sp-summary__details { margin: 0; padding: 8px 24px; }
+
+.sp-summary__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--sp-border);
+}
+
+.sp-summary__row:last-child { border-bottom: 0; }
+
+.sp-summary__row dt {
+    font-weight: 500;
+    color: var(--sp-muted);
+    font-size: .9rem;
+    margin: 0;
+}
+
+.sp-summary__row dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+    word-break: break-word;
+}
+
+.sp-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9rem; }
+
+/* Payment */
+.sp-pay__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.sp-pay__title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.sp-cards {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sp-cards__label { font-size: .8rem; color: var(--sp-muted); margin-right: 2px; }
+
+.sp-cards img {
+    width: 48px;
+    height: 32px;
+    object-fit: contain;
+    background: #fff;
+    border: 1px solid var(--sp-border);
+    border-radius: 6px;
+    padding: 3px;
+}
+
+.sp-embed:not(:empty) { margin-bottom: 8px; }
+.sp-embed iframe { width: 100%; border: 0; }
+
+.sp-pay__action { text-align: center; }
+
+.sp-btn-pay.btn {
+    width: 100%;
+    max-width: 420px;
+    padding: 14px 24px;
+    border: 0;
+    border-radius: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    background: linear-gradient(135deg, var(--sp-primary), var(--sp-primary-2) 60%, var(--sp-accent));
+    background-size: 200% 100%;
+    box-shadow: 0 12px 24px -10px rgba(14, 124, 154, .6);
+    transition: background-position .4s ease, transform .15s ease, box-shadow .2s ease;
+}
+
+.sp-btn-pay.btn:hover,
+.sp-btn-pay.btn:focus {
+    background-position: 100% 0;
+    transform: translateY(-1px);
+    box-shadow: 0 16px 28px -10px rgba(14, 124, 154, .7);
+}
+
+.sp-btn-pay.btn:active { transform: translateY(0); }
+.sp-btn-pay.btn:focus-visible { outline: 3px solid rgba(34, 211, 197, .5); outline-offset: 2px; }
+
+.sp-pay__note {
+    margin: 12px 0 0;
+    font-size: .8rem;
+    color: var(--sp-muted);
+}
+
+@keyframes sp-fade-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sp-checkout { animation: none; }
+    .sp-btn-pay.btn { transition: none; }
+}
+
+@media (max-width: 575.98px) {
+    .sp-card { padding: 18px; }
+    .sp-summary { padding: 0; }
+    .sp-summary__amount { padding: 20px 18px; }
+    .sp-summary__details { padding: 4px 18px; }
+    .sp-summary__number { font-size: 2rem; }
+    .sp-pay__head { flex-direction: column; align-items: flex-start; }
+}
+
+/* ---------- Terms & conditions (QNB) ---------- */
+.sp-terms.form-check {
+    padding: 14px 16px 14px 44px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    background: #f6f8fb;
+    border: 1px solid var(--sp-border);
+}
+
+.sp-terms .form-check-input {
+    margin-left: -26px;
+    margin-top: .25rem;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--sp-primary);
+    cursor: pointer;
+}
+
+.sp-terms a,
+.sp-terms .form-check-label {
+    color: var(--sp-primary);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sp-terms #terms {
+    margin-top: 14px;
+    border-radius: 12px;
+    border: 1px solid var(--sp-border);
+    overflow: hidden;
+}
+
+.sp-terms #terms .card-header {
+    background: #fff;
+    font-weight: 700;
+}
+
+.sp-terms #terms h3 { font-size: 1.1rem; font-weight: 700; color: var(--sp-ink); }
+.sp-terms #terms h5 { font-size: .95rem; }
+
+/* ---------- Embedded gateways ---------- */
+.sp-embed iframe#kashier-iframe { border-radius: 12px; }
+#payment-buttons.sp-embed:not(:empty),
+#payment-form.sp-embed:not(:empty) { margin-bottom: 12px; }
+
+/* ---------- Original currency (sita_pay_api) ---------- */
+.sp-summary__fx {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, .25);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    font-size: .85rem;
+}
+
+.sp-summary__fx-item { display: flex; flex-direction: column; }
+.sp-summary__fx-item span { opacity: .75; font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; }
+.sp-summary__fx-item strong { font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.sp-header__inner .sp-brand__logo--partner { margin-left: auto; }
+@media (max-width: 575.98px) { .sp-header__inner .sp-brand__logo--partner { margin-left: 0; } }
+
+/* =========================================================
+   SITA Pay — Status pages (done / failed / pending / expired)
+   ========================================================= */
+.sp-status {
+    --tone: var(--sp-primary);
+    --tone-soft: rgba(14, 124, 154, .10);
+    position: relative;
+    text-align: center;
+    padding: 40px 28px 28px;
+    overflow: hidden;
+}
+
+.sp-status::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 120px;
+    background: radial-gradient(260px 120px at 50% 0%, var(--tone-soft), transparent 75%);
+    pointer-events: none;
+}
+
+.sp-status--success { --tone: #10b981; --tone-soft: rgba(16, 185, 129, .16); }
+.sp-status--danger  { --tone: #ef4444; --tone-soft: rgba(239, 68, 68, .14); }
+.sp-status--warning { --tone: #f59e0b; --tone-soft: rgba(245, 158, 11, .16); }
+.sp-status--muted   { --tone: #64748b; --tone-soft: rgba(100, 116, 139, .14); }
+
+.sp-status__icon {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background: var(--tone);
+    box-shadow: 0 0 0 10px var(--tone-soft), 0 14px 30px -10px var(--tone);
+    animation: sp-pop .5s cubic-bezier(.2, 1.4, .4, 1) both;
+}
+
+.sp-status__icon svg { width: 38px; height: 38px; }
+
+.sp-status__check {
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+    animation: sp-draw .45s .35s ease forwards;
+}
+
+.sp-status__title {
+    position: relative;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0 0 8px;
+    color: var(--sp-ink);
+}
+
+.sp-status__message {
+    position: relative;
+    max-width: 460px;
+    margin: 0 auto 24px;
+    color: var(--sp-muted);
+    line-height: 1.55;
+}
+
+.sp-status__recap {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1px;
+    margin: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--sp-border);
+    border: 1px solid var(--sp-border);
+    text-align: left;
+}
+
+.sp-status__recap > div { background: #f9fafc; padding: 12px 16px; }
+.sp-status__recap dt { font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: var(--sp-muted); font-weight: 600; margin-bottom: 2px; }
+.sp-status__recap dd { margin: 0; font-weight: 600; word-break: break-word; }
+
+.sp-status__actions { margin-top: 22px; }
+
+.sp-btn-ghost.btn {
+    border-radius: 10px;
+    padding: 10px 22px;
+    font-weight: 600;
+    color: var(--sp-primary);
+    background: #fff;
+    border: 1px solid rgba(14, 124, 154, .35);
+    transition: background .2s ease, color .2s ease;
+}
+
+.sp-btn-ghost.btn:hover { background: var(--sp-primary); color: #fff; }
+
+@keyframes sp-pop  { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes sp-draw { to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .sp-status__icon, .sp-status__check { animation: none; stroke-dashoffset: 0; }
+}
+
+@media print {
+    .sp-footer, .sp-status__actions, .sp-secure { display: none !important; }
+    .sp-card, .sp-header { box-shadow: none; }
+    body { background: #fff; }
+}
+
+@media (max-width: 575.98px) {
+    .sp-status { padding: 32px 18px 22px; }
+    .sp-status__title { font-size: 1.35rem; }
+}

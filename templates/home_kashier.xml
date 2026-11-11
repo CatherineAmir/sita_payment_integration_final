@@ -9,113 +9,32 @@
             <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
                   integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T"
                   crossorigin="anonymous"/>
-            <link rel="stylesheet" href="/sita_payment_integration/static/src/style.css"/>
+            <link rel="stylesheet" href="/sita_payment_integration/static/src/style.css?v=4"/>
             <link rel="stylesheet" href="/sita_payment_integration/static/src/xml/page_css.css"/>
 
 
 
 
-            <div class="container my-3">
+            <div class="container my-3 sp-page">
                 <t t-call="sita_payment_integration.header"/>
-                <div class="container">
-                    <h3 class="text-center fs-3 my-3 text-info">
-                        Pay with
-                    </h3>
-                    <div class="row align-items-center justify-content-center">
-                        <div class="col-auto">
-                            <img src="/sita_payment_integration/static/src/img/MasterCard Acceptance Sign.png"
-                                 class="rounded float-right" alt="" style="width:50px;height:50px;"/>
+
+                <div class="sp-checkout">
+                    <t t-call="sita_payment_integration.order_summary"/>
+
+                    <section class="sp-card sp-pay">
+                        <t t-call="sita_payment_integration.payment_head"/>
+
+                        <div id="embed-target" class="sp-embed">
+                            <div class="mx-auto">
+                                <iframe class="w-100" style="height: 100vh; border: none;"
+                                        id="kashier-iframe"
+                                        t-att-src="session_url"
+                                        allowpaymentrequest="true"
+                                        allow="payment"
+                                />
+                            </div>
                         </div>
-
-
-                        <div class="col-auto">
-                            <img src="/sita_payment_integration/static/src/img/Visa Acceptance Sign.png"
-                                 class="rounded float-right" alt="" style="width:50px;height:50px;"/>
-                        </div>
-                        <div class="col-auto">
-                            <img src="/sita_payment_integration/static/src/img/meeza_cards_logo.png"
-                                 class="rounded float-right" alt="" style="width:50px;height:50px;"/>
-                        </div>
-
-
-                    </div>
-                </div>
-
-
-                <div class="row my-3">
-                    <table class="table table-borderless table-lg table-striped">
-                        <tbody>
-
-                            <tr>
-
-                                <td>
-                                    <strong>Client Name</strong>
-                                </td>
-
-
-                                <td>
-                                    <t t-esc="client_name"/>
-                                </td>
-
-                            </tr>
-
-                            <tr>
-
-
-                            </tr>
-
-                            <tr>
-
-                                <td>
-                                    <strong>Order ID</strong>
-                                </td>
-
-                                <td>
-                                    <t t-esc="order_id"/>
-                                </td>
-
-                            </tr>
-                            <tr>
-
-                                <td>
-                                    <strong>Currency</strong>
-                                </td>
-
-                                <td>
-                                    <t t-esc="currency"/>
-                                </td>
-                            </tr>
-                            <tr>
-
-                                <td>
-                                    <strong>Amount</strong>
-                                </td>
-
-                                <td>
-                                      <t t-esc="'{:,.2f}'.format(amount)"/>
-                                </td>
-                            </tr>
-
-
-                        </tbody>
-
-
-                    </table>
-
-                </div>
-
-
-                    <div id="embed-target" class="container">
-                        <div class="mx-auto">
-                            <iframe class="w-100" style="height: 100vh; border: none;"
-                                    id="kashier-iframe"
-                                    t-att-src="session_url"
-                                    allowpaymentrequest="true"
-                                    allow="payment"
-                            />
-                        </div>
-<!--                    </div>-->
-
+                    </section>
                 </div>
             </div>
             <t t-call="sita_payment_integration.footer"/>

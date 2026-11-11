@@ -11,7 +11,7 @@
             <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
                   integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T"
                   crossorigin="anonymous"/>
-            <link rel="stylesheet" href="/sita_payment_integration/static/src/style.css"/>
+            <link rel="stylesheet" href="/sita_payment_integration/static/src/style.css?v=4"/>
             <link rel="stylesheet" href="/sita_payment_integration/static/src/xml/page_css.css"/>
             <t t-if="'test' in account.api_url">
 
@@ -60,88 +60,16 @@
             </script>
 
 
-            <div class="container mt-3">
+            <div class="container my-3 sp-page">
                 <t t-call="sita_payment_integration.header"/>
-                <div class="container">
-                    <h3 class="text-center fs-3 my-2 text-info">
-                        Pay with
-                    </h3>
-                    <div class="row align-items-center justify-content-center">
-                        <div class="col-auto">
-                            <img src="/sita_payment_integration/static/src/img/MasterCard Acceptance Sign.png"
-                                 class="rounded float-right" alt="" style="width:50px;height:50px;"/>
-                        </div>
 
+                <div class="sp-checkout">
+                    <t t-call="sita_payment_integration.order_summary"/>
 
-                        <div class="col-auto">
-                            <img src="/sita_payment_integration/static/src/img/Visa Acceptance Sign.png"
-                                 class="rounded float-right" alt="" style="width:50px;height:50px;"/>
-                        </div>
-                        <div class="col-auto">
-                            <img src="/sita_payment_integration/static/src/img/meeza_cards_logo.png"
-                                 class="rounded float-right" alt="" style="width:50px;height:50px;"/>
-                        </div>
+                    <section class="sp-card sp-pay">
+                        <t t-call="sita_payment_integration.payment_head"/>
 
-
-                    </div>
-                </div>
-
-                <div class="row my-4">
-                    <table class="table table-borderless table-lg table-striped">
-                        <tbody>
-
-                            <tr>
-
-                                <td>
-                                    <strong>Client Name</strong>
-                                </td>
-
-
-                                <td>
-                                    <t t-esc="client_name"/>
-                                </td>
-
-                            </tr>
-
-
-                            <tr>
-
-                                <td>
-                                    <strong>Order ID</strong>
-                                </td>
-
-                                <td>
-                                    <t t-esc="order_id"/>
-                                </td>
-
-                            </tr>
-                            <tr>
-
-                                <td>
-                                    <strong>Currency</strong>
-                                </td>
-
-                                <td>
-                                    <t t-esc="currency"/>
-                                </td>
-                            </tr>
-                            <tr>
-
-                                <td>
-                                    <strong>Amount</strong>
-                                </td>
-
-                                <td>
-                                      <t t-esc="'{:,.2f}'.format(amount)"/>
-                                </td>
-                            </tr>
-
-
-                        </tbody>
-
-
-                    </table>
-                    <form class="form-check">
+                        <form class="form-check sp-terms">
                         <input id="digital_sig" name="digital" type="checkbox" class="form-check-input" required="1"
                                t-attf-onclick="ToggleAcceptedTerms()"/>
 
@@ -223,17 +151,18 @@
 
 
                     </form>
-                    <div id="embed-target" class="container"></div>
 
+                        <div id="embed-target" class="sp-embed"></div>
 
-                    <div class="mx-auto">
-                        <input type="button" id="payNowButton" value="PAY NOW" class="btn btn-info btn-lg"
-                               style="visibility:hidden;"
-                               onclick="Checkout.showEmbeddedPage('#embed-target'); this.style.visibility = 'hidden';termsAndConditions=document.getElementById('digital_sig').disabled=true; "
+                        <div class="sp-pay__action">
+                            <input type="button" id="payNowButton" value="PAY NOW" class="btn btn-info btn-lg sp-btn-pay"
+                                   style="visibility:hidden;"
+                                   onclick="Checkout.showEmbeddedPage('#embed-target'); this.style.visibility = 'hidden';termsAndConditions=document.getElementById('digital_sig').disabled=true; "
 
-                        />
-                    </div>
-
+                            />
+                            <p class="sp-pay__note">Accept the terms and conditions to continue to payment.</p>
+                        </div>
+                    </section>
                 </div>
             </div>
             <t t-call="sita_payment_integration.footer"/>

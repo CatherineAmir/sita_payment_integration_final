@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Enhanced copy of the OWL dashboard. The original (action_dashboard_owl) is kept as is. -->
+    <record id="action_dashboard_v2" model="ir.actions.client">
+        <field name="name">SITA PAY Dashboard</field>
+        <field name="tag">sita_payment_integration.DashboardV2</field>
+    </record>
+
+    <menuitem id="dashboard_v2_menu" name="Dashboard"
+              parent="sita_payment_integration.payment_integration"
+              action="action_dashboard_v2" sequence="2"
+              groups="sita_payment_integration.dashboards_viewer"/>
+
+</odoo>

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!--
+            Shared order summary card used by every bank home page.
+            Reads everything from the `order` record (passed by all controllers).
+            Extension point: sita_pay_api appends the original-currency block
+            inside div.sp-summary__amount.
+        -->
+        <template id="order_summary" name="Checkout: Order Summary">
+            <section class="sp-card sp-summary">
+                <div class="sp-summary__amount">
+                    <span class="sp-summary__label">Amount due</span>
+                    <div class="sp-summary__value">
+                        <span class="sp-summary__currency" t-esc="order.currency_id.name"/>
+                        <span class="sp-summary__number" t-esc="'{:,.2f}'.format(order.amount)"/>
+                    </div>
+                </div>
+
+                <dl class="sp-summary__details">
+                    <div t-if="order.client_name" class="sp-summary__row">
+                        <dt>Guest Name</dt>
+                        <dd t-esc="order.client_name"/>
+                    </div>
+                    <div t-if="order.client_email" class="sp-summary__row">
+                        <dt>Guest Email</dt>
+                        <dd t-esc="order.client_email"/>
+                    </div>
+                    <div t-if="order.client_mobile" class="sp-summary__row">
+                        <dt>Guest Phone</dt>
+                        <dd dir="ltr" t-esc="order.client_mobile"/>
+                    </div>
+                    <div t-if="order.reservation_id" class="sp-summary__row">
+                        <dt>Reservation No.</dt>
+                        <dd class="sp-mono" t-esc="order.reservation_id"/>
+                    </div>
+                    <div class="sp-summary__row">
+                        <dt>Order ID</dt>
+                        <dd class="sp-mono" t-esc="order.name"/>
+                    </div>
+                    <div class="sp-summary__row">
+                        <dt>Currency</dt>
+                        <dd t-esc="order.currency_id.name"/>
+                    </div>
+                </dl>
+            </section>
+        </template>
+
+        <!-- Payment card heading with accepted card brands -->
+        <template id="payment_head" name="Checkout: Payment Heading">
+            <div class="sp-pay__head">
+                <h2 class="sp-pay__title">Payment</h2>
+                <div class="sp-cards" aria-label="Accepted cards">
+                    <span class="sp-cards__label">We accept</span>
+                    <img src="/sita_payment_integration/static/src/img/MasterCard Acceptance Sign.png" alt="Mastercard"/>
+                    <img src="/sita_payment_integration/static/src/img/Visa Acceptance Sign.png" alt="Visa"/>
+                    <img src="/sita_payment_integration/static/src/img/meeza_cards_logo.png" alt="Meeza"/>
+                </div>
+            </div>
+        </template>
+
+        <!--
+            Shared status card for result pages (done / failed / pending / expired / session error).
+            Params (t-set before t-call): tone = success|danger|warning|muted, title; body = message.
+        -->
+        <template id="status_card" name="Checkout: Status Card">
+            <section t-attf-class="sp-card sp-status sp-status--#{tone}">
+                <div class="sp-status__icon" aria-hidden="true">
+                    <svg t-if="tone == 'success'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path class="sp-status__check" d="M5 12.5l4.5 4.5L19 7.5"/>
+                    </svg>
+                    <svg t-elif="tone == 'danger'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 7l10 10M17 7L7 17"/>
+                    </svg>
+                    <svg t-elif="tone == 'warning'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="8.5"/>
+                        <path d="M12 7.5V12l3 2"/>
+                    </svg>
+                    <svg t-else="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/>
+                        <path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/>
+                        <path d="M3 3l18 18"/>
+                    </svg>
+                </div>
+
+                <h1 class="sp-status__title" t-esc="title"/>
+                <p class="sp-status__message"><t t-out="0"/></p>
+
+                <dl t-if="order" class="sp-status__recap">
+                    <div>
+                        <dt>Order ID</dt>
+                        <dd class="sp-mono" t-esc="order.name"/>
+                    </div>
+                    <div>
+                        <dt>Amount</dt>
+                        <dd><t t-esc="order.currency_id.name"/> <t t-esc="'{:,.2f}'.format(order.amount)"/></dd>
+                    </div>
+                    <div t-if="order.client_name">
+                        <dt>Guest Name</dt>
+                        <dd t-esc="order.client_name"/>
+                    </div>
+                    <div t-if="order.reservation_id">
+                        <dt>Reservation No.</dt>
+                        <dd class="sp-mono" t-esc="order.reservation_id"/>
+                    </div>
+                </dl>
+
+                <div t-if="actions" class="sp-status__actions">
+                    <t t-out="actions"/>
+                </div>
+            </section>
+        </template>
+    </data>
+</odoo>
