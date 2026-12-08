@@ -64,7 +64,7 @@ class PaymentMisr():
             f"digest: {digest}",
             f"v-c-merchant-id: {self.merchant}",
         ])
-        print("secret_key", self.secret_key)
+
         secret_key_bytes = base64.b64decode(self.secret_key)
         sig_bytes = hmac.new(
             secret_key_bytes,
@@ -162,7 +162,7 @@ class PaymentMisr():
             }
         }
         body_str = json.dumps(data)
-        print("body_str", body_str)
+
         url = self.url + '/uc/v1/sessions'
         # print("url", url)
         try:
@@ -178,7 +178,7 @@ class PaymentMisr():
     def retrieve_order(self, transaction_id, api_url):
         url = self.url + f'/tss/v2/transactions/{transaction_id}'
         print("url", url)
-        max_tries = 5
+        max_tries = 3
         base_delay = 2
         response_dict_error = None
         for attempt in range(max_tries):

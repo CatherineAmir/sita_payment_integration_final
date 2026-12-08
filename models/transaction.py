@@ -135,7 +135,7 @@ class Transaction(models.Model):
     transient_token_status = fields.Char(string="Transient Token Status", copy=False, tracking=True)
 
 
-    @api.constrains('client_name','account_id','account_id.bank_name')
+    @api.constrains('client_name','account_id')
     def check_name_split(self):
         for rec in self:
             if rec.client_name and rec.account_id.bank_name == 'AAIB':
